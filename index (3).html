@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigar en el Nivel Superior, de la idea al proyecto</title>
+<meta name="description" content="Módulo: Inteligencia Artificial en la Investigación Educativa. Ciclo de seminarios para docentes del nivel superior.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     Investigar en el Nivel Superior — Página principal
+     Color principal: #6040DD · Fondo del cuerpo: blanco
+     ============================================================ */
+  :root{
+    --morado:#3c12e3;
+    --morado-osc:#4A2FB3;
+    --morado-claro:#EFEBFD;
+    --morado-borde:#D9D0F7;
+    --bg:#FFFFFF;
+    --txt:#1E2233;
+    --txt-2:#5B6175;
+    --txt-3:#8A8FA3;
+    --borde:#4949ed;
+    --radio:16px;
+    --sombra:0 1px 2px rgba(30,34,51,.04), 0 10px 30px rgba(96,64,221,.07);
+    --fuente-titulo:'Sora',system-ui,sans-serif;
+    --fuente-texto:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--fuente-texto);
+    background:var(--bg);
+    color:var(--txt);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--fuente-titulo);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+  a{color:var(--morado)}
+  :focus-visible{outline:3px solid var(--morado);outline-offset:3px;border-radius:6px}
+
+  /* ---------- Barra superior (#6040DD) ---------- */
+  .header{
+    background:var(--morado);
+    color:#fff;
+    padding:2.6rem 1.5rem 2.9rem;
+    position:relative;
+    overflow:hidden;
+  }
+  /* detalle geométrico sutil en la barra */
+  .header::after{
+    content:"";position:absolute;right:-90px;top:-90px;
+    width:320px;height:320px;border-radius:50%;
+    background:rgba(255,255,255,.07);
+  }
+  .header::before{
+    content:"";position:absolute;right:60px;bottom:-130px;
+    width:240px;height:240px;border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  .header__cont{max-width:980px;margin:0 auto;position:relative;z-index:2}
+  .header__badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(255,255,255,.16);color:#fff;
+    font-size:.78rem;font-weight:600;letter-spacing:.03em;
+    padding:.4rem .9rem;border-radius:30px;margin-bottom:1.1rem;
+  }
+  .header h1{color:#fff;font-size:clamp(1.7rem,4.5vw,2.7rem);font-weight:700}
+  .header__sub{
+    color:#fff;font-family:var(--fuente-titulo);font-weight:500;
+    font-size:clamp(1rem,2.4vw,1.25rem);margin-top:.7rem;opacity:.96;
+  }
+  .header__meta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+  .header__chip{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    color:#fff;font-size:.85rem;font-weight:500;
+    padding:.5rem 1rem;border-radius:12px;
+  }
+  .header__chip b{font-weight:600}
+
+  /* ---------- Contenedor general ---------- */
+  .wrap{max-width:980px;margin:0 auto;padding:2.6rem 1.5rem 1rem}
+  .seccion{margin-bottom:2.8rem}
+  .seccion__tit{
+    display:flex;align-items:center;gap:.7rem;
+    font-size:1.4rem;margin-bottom:1.2rem;
+  }
+  .seccion__tit::before{
+    content:"";width:5px;height:1.15em;border-radius:5px;background:var(--morado);
+  }
+  .intro{color:var(--txt-2);font-size:1.05rem;max-width:75ch}
+
+  /* ---------- Objetivos ---------- */
+  .obj-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);   /* 4 en una fila */
+  gap:.9rem;
+  margin-top:1.2rem;
+  }
+  /*Este codigo se cambio 
+  .obj-grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:1.2rem}
+  .obj{
+    background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+    padding:1.2rem 1.3rem;box-shadow:var(--sombra);
+  }
+    */
+  .obj .ico{
+    width:38px;height:38px;border-radius:10px;background:var(--morado-claro);
+    color:var(--morado);display:grid;place-items:center;font-size:1.1rem;
+    font-weight:700;margin-bottom:.7rem;
+  }
+  .obj p{font-size:.92rem;color:var(--txt-2)}
+
+  /* ---------- Ejes (acordeón) ---------- */
+  .ejes{display:flex;flex-direction:column;gap:1rem}
+  .eje{
+    border:1px solid var(--borde);border-radius:var(--radio);
+    background:#fff;box-shadow:var(--sombra);overflow:hidden;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .eje.abierto{border-color:var(--morado-borde);box-shadow:0 8px 30px rgba(96,64,221,.14)}
+  .eje__head{
+    display:flex;align-items:center;gap:1.1rem;width:100%;
+    padding:1.3rem 1.4rem;background:none;border:none;cursor:pointer;
+    text-align:left;font-family:var(--fuente-texto);color:var(--txt);
+  }
+  .eje__num{
+    flex-shrink:0;width:50px;height:50px;border-radius:13px;
+    background:var(--morado);color:#fff;
+    display:grid;place-items:center;font-family:var(--fuente-titulo);
+    font-weight:700;font-size:1.25rem;transition:transform .25s;
+  }
+  .eje.abierto .eje__num{transform:scale(1.05)}
+  .eje__tit{flex:1;min-width:0}
+  .eje__tit h3{font-size:1.12rem;font-weight:600}
+  .eje__tit .etiqueta{
+    display:inline-block;margin-top:.3rem;font-size:.74rem;font-weight:600;
+    color:var(--morado);background:var(--morado-claro);
+    padding:.2rem .65rem;border-radius:20px;letter-spacing:.02em;
+  }
+  .eje__flecha{
+    flex-shrink:0;color:var(--morado);font-size:1.3rem;
+    transition:transform .3s;line-height:1;
+  }
+  .eje.abierto .eje__flecha{transform:rotate(180deg)}
+  .eje__panel{
+    max-height:0;overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .eje__panel-in{padding:0 1.4rem 1.5rem 1.4rem}
+  .eje__panel-in .linea{height:1px;background:var(--borde);margin:0 0 1.1rem}
+  .eje__panel-in ul{list-style:none;margin:0 0 1.1rem}
+  .eje__panel-in li{
+    position:relative;padding-left:1.5rem;margin:.5rem 0;
+    color:var(--txt);font-size:.95rem;
+  }
+  .eje__panel-in li::before{
+    content:"";position:absolute;left:.2rem;top:.62em;
+    width:7px;height:7px;border-radius:50%;background:var(--morado);
+  }
+
+  /* Zona ampliable: aquí se agrega más contenido por eje */
+  .eje__extra{
+    margin-top:.4rem;border:1.5px dashed var(--morado-borde);
+    border-radius:12px;background:var(--morado-claro);
+    padding:1.1rem 1.2rem;
+  }
+  .eje__extra h4{font-size:.92rem;color:var(--morado-osc);margin-bottom:.35rem}
+  .eje__extra p{font-size:.88rem;color:var(--txt-2)}
+
+  /* ---------- Bloque info (evaluación / recursos) ---------- */
+  .info-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .info-card{
+    background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+    padding:1.3rem 1.4rem;box-shadow:var(--sombra);
+  }
+  .info-card h3{font-size:1.05rem;margin-bottom:.6rem;color:var(--morado-osc)}
+  .info-card ul{list-style:none}
+  .info-card li{position:relative;padding-left:1.3rem;margin:.4rem 0;font-size:.9rem;color:var(--txt-2)}
+  .info-card li::before{content:"✓";position:absolute;left:0;color:var(--morado);font-weight:700}
+
+  /* ---------- Bibliografía ---------- */
+  .ref{
+    border-left:3px solid var(--morado);background:#fff;
+    border:1px solid var(--borde);border-left:3px solid var(--morado);
+    border-radius:0 12px 12px 0;padding:1rem 1.2rem;margin:.7rem 0;
+    font-size:.9rem;line-height:1.6;color:var(--txt-2);
+  }
+  .ref b{color:var(--txt)}
+  .ref a{word-break:break-all}
+
+  /* ---------- Pie ---------- */
+  .pie{
+    background:var(--morado);color:#fff;margin-top:2.5rem;
+    padding:2rem 1.5rem;text-align:center;
+  }
+  .pie__cont{max-width:980px;margin:0 auto}
+  .pie b{font-weight:600}
+  .pie p{font-size:.88rem;opacity:.92;margin:.2rem 0}
+  .pie .copy{font-size:.8rem;opacity:.7;margin-top:.8rem}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:560px){
+    .header{padding:2rem 1.2rem 2.2rem}
+    .wrap{padding:2rem 1.2rem .5rem}
+    .eje__head{padding:1.1rem;gap:.85rem}
+    .eje__num{width:44px;height:44px;font-size:1.1rem}
+    .eje__panel-in{padding:0 1.1rem 1.3rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+  @media(max-width:820px){ .obj-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:520px){ .obj-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+  <!-- ===================== BARRA SUPERIOR ===================== -->
+  <header class="header">
+    <div class="header__cont">
+      <span class="header__badge">🎓 Ciclo de Seminarios · Nivel Superior</span>
+      <h1>Investigar en el Nivel Superior, de la idea al proyecto</h1>
+      <p class="header__sub">Módulo: Inteligencia Artificial en la Investigación Educativa</p>
+      <div class="header__meta">
+        <span class="header__chip">🕐 <b>5 horas reloj</b> · 1 jornada</span>
+        <span class="header__chip">🧭 <b>4 ejes</b> de trabajo</span>
+        <span class="header__chip">👩‍🏫 Ing. Prof. Cosme María Cristina</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== PRESENTACIÓN ===================== -->
+    <section class="seccion">
+      <h2 class="seccion__tit">Presentación</h2>
+      <p class="intro">
+        Este módulo propone un recorrido práctico para integrar la inteligencia artificial en la
+        investigación educativa, desde la formulación de preguntas hasta la gestión de referencias.
+        Se desarrolla en una <b>jornada presencial de 5 horas reloj</b> organizada en cuatro ejes que
+        articulan teoría y trabajo en computadora.
+      </p>
+    </section>
+
+    <!-- ===================== OBJETIVOS ===================== -->
+    <section class="seccion">
+      <h2 class="seccion__tit">Objetivos</h2>
+      <p class="intro">Al finalizar el taller, los participantes serán capaces de:</p>
+      <div class="obj-grid">
+        <div class="obj"><div class="ico">🤖</div><p>Comprender el funcionamiento de la IA generativa y sus usos en la investigación educativa, reconociendo sus límites y consideraciones éticas.</p></div>
+        <div class="obj"><div class="ico">📊</div><p>Diseñar una encuesta con Google Forms, exportar los datos a una hoja de cálculo y leer tablas y gráficos simples.</p></div>
+        <div class="obj"><div class="ico">🔍</div><p>Aplicar herramientas de IA para analizar respuestas abiertas y construir categorías conceptuales a partir de datos cualitativos.</p></div>
+        <div class="obj"><div class="ico">📚</div><p>Localizar fuentes académicas confiables y gestionar referencias bibliográficas en normas APA 7.ª ed. mediante Mendeley.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== EJES ===================== -->
+    <section class="seccion">
+      <h2 class="seccion__tit">Los cuatro ejes</h2>
+      <p class="intro" style="margin-bottom:1.3rem">Tocá cada eje para ver su contenido. Cada uno está preparado para desarrollar material más adelante.</p>
+
+      <div class="ejes">
+
+        <!-- ===== EJE 1 ===== -->
+        <article class="eje">
+          <button class="eje__head" aria-expanded="false">
+            <span class="eje__num">01</span>
+            <span class="eje__tit">
+              <h3>IA generativa en la investigación educativa</h3>
+              <span class="etiqueta">Contenido introductorio</span>
+            </span>
+            <span class="eje__flecha">⌄</span>
+          </button>
+          <div class="eje__panel">
+            <div class="eje__panel-in">
+              <div class="linea"></div>
+              <ul>
+                <li>Qué es la IA generativa: ChatGPT, Gemini y herramientas afines.</li>
+                <li>Usos posibles en investigación: formulación de preguntas, síntesis de información y análisis preliminar.</li>
+                <li>Límites: alucinaciones, sesgos y necesidad de validación humana.</li>
+                <li>Aspectos éticos: transparencia académica, propiedad intelectual y uso responsable.</li>
+              </ul>
+              <!-- AGREGAR MÁS CONTENIDO DEL EJE 1 AQUÍ (videos, guías, ejemplos, etc.) -->
+              <div class="eje__extra">
+                <h4>📎 Material ampliado</h4>
+                <p>Espacio reservado para sumar guías, videos, presentaciones y ejemplos de este eje.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== EJE 2 ===== -->
+        <article class="eje">
+          <button class="eje__head" aria-expanded="false">
+            <span class="eje__num">02</span>
+            <span class="eje__tit">
+              <h3>Diseño de encuestas y lectura de datos</h3>
+              <span class="etiqueta">Práctica central</span>
+            </span>
+            <span class="eje__flecha">⌄</span>
+          </button>
+          <div class="eje__panel">
+            <div class="eje__panel-in">
+              <div class="linea"></div>
+              <ul>
+                <li>Elaboración de encuestas en Google Forms: tipos de preguntas y estructura.</li>
+                <li>Exportación de respuestas a Google Sheets o Excel.</li>
+                <li>Lectura e interpretación de tablas y gráficos simples: frecuencias y porcentajes.</li>
+              </ul>
+              <!-- AGREGAR MÁS CONTENIDO DEL EJE 2 AQUÍ -->
+              <div class="eje__extra">
+                <h4>📎 Material ampliado</h4>
+                <p>Espacio reservado para sumar la encuesta modelo, tutoriales y prácticas de este eje.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== EJE 3 ===== -->
+        <article class="eje">
+          <button class="eje__head" aria-expanded="false">
+            <span class="eje__num">03</span>
+            <span class="eje__tit">
+              <h3>Análisis de respuestas abiertas con IA</h3>
+              <span class="etiqueta">Práctica guiada</span>
+            </span>
+            <span class="eje__flecha">⌄</span>
+          </button>
+          <div class="eje__panel">
+            <div class="eje__panel-in">
+              <div class="linea"></div>
+              <ul>
+                <li>Codificación y categorización de datos cualitativos.</li>
+                <li>Uso de IA para resumir, identificar patrones y agrupar categorías emergentes.</li>
+                <li>Interpretación básica de resultados.</li>
+              </ul>
+              <!-- AGREGAR MÁS CONTENIDO DEL EJE 3 AQUÍ -->
+              <div class="eje__extra">
+                <h4>📎 Material ampliado</h4>
+                <p>Espacio reservado para sumar prompts de análisis, ejemplos y consignas de este eje.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== EJE 4 ===== -->
+        <article class="eje">
+          <button class="eje__head" aria-expanded="false">
+            <span class="eje__num">04</span>
+            <span class="eje__tit">
+              <h3>Búsqueda bibliográfica y gestión de referencias</h3>
+              <span class="etiqueta">Práctica guiada</span>
+            </span>
+            <span class="eje__flecha">⌄</span>
+          </button>
+          <div class="eje__panel">
+            <div class="eje__panel-in">
+              <div class="linea"></div>
+              <ul>
+                <li>Búsqueda en bases de datos académicas: ERIC, Google Scholar, Dialnet y Redalyc.</li>
+                <li>Operadores booleanos y filtros de búsqueda.</li>
+                <li>Gestión de referencias con Mendeley: importación, organización y citación en APA 7.ª ed.</li>
+              </ul>
+              <!-- AGREGAR MÁS CONTENIDO DEL EJE 4 AQUÍ -->
+              <div class="eje__extra">
+                <h4>📎 Material ampliado</h4>
+                <p>Espacio reservado para sumar guías de búsqueda, tutoriales de Mendeley y plantillas de este eje.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== EVALUACIÓN Y RECURSOS ===================== -->
+    <section class="seccion">
+      <h2 class="seccion__tit">Evaluación y recursos</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Evaluación</h3>
+          <ul>
+            <li>Formativa durante el encuentro presencial.</li>
+            <li>Sumativa: informe parcial de 1 a 2 carillas.</li>
+            <li>Integra hallazgos de la encuesta y del análisis cualitativo.</li>
+            <li>Bibliografía en APA 7.ª ed. gestionada con Mendeley.</li>
+            <li>La entrega del informe parcial es obligatoria.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Herramientas (acceso gratuito)</h3>
+          <ul>
+            <li>Google Forms y Google Sheets.</li>
+            <li>ChatGPT (versión gratuita) o Gemini.</li>
+            <li>Google Scholar, ERIC, Dialnet y Redalyc.</li>
+            <li>Mendeley Web o Mendeley Desktop.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BIBLIOGRAFÍA ===================== -->
+    <section class="seccion">
+      <h2 class="seccion__tit">Bibliografía</h2>
+      <div class="ref"><b>Arrieta Meza, R. E., y Ríos Pimiento, R.</b> (2019). La llegada de la inteligencia artificial a la educación. <i>Revista de Investigación en Tecnologías de la Información: RITI, 7</i>(14), 260–270. <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=7242777" target="_blank" rel="noopener">Ver fuente</a></div>
+      <div class="ref"><b>Navarrete-Cazales, Z., y Manzanilla-Granados, H. M.</b> (2023). Una perspectiva sobre la inteligencia artificial en la educación. <i>Perfiles Educativos, 45</i>(Especial), 87–107. <a href="https://doi.org/10.22201/iisue.24486167e.2023.Especial.61693" target="_blank" rel="noopener">https://doi.org/10.22201/iisue.24486167e.2023.Especial.61693</a></div>
+      <div class="ref"><b>Tramallino, C. P., y Zeni, A. M.</b> (2024). Avances y discusiones sobre el uso de inteligencia artificial (IA) en educación. <i>Educación, 33</i>(64), 29–54. Pontificia Universidad Católica del Perú. <a href="https://www.redalyc.org/journal/7178/717877776003/html/" target="_blank" rel="noopener">Ver fuente</a></div>
+      <div class="ref"><b>García-Peñalvo, F. J., Llorens-Largo, F., y Vidal, J.</b> (2024). La nueva realidad de la educación ante los avances de la inteligencia artificial generativa. <i>RIED-Revista Iberoamericana de Educación a Distancia, 27</i>(1). <a href="https://www.redalyc.org/journal/3314/331475280001/html/" target="_blank" rel="noopener">Ver fuente</a></div>
+      <div class="ref"><b>Muñoz Martínez, C., Roger-Monzo, V., y Castelló Sirvent, F.</b> (2024). IA generativa y pensamiento crítico en la educación universitaria a distancia: desafíos y oportunidades. UNED / Universitat de València / Universitat Politècnica de València. <a href="https://www.redalyc.org/journal/3314/331481521023/html/" target="_blank" rel="noopener">Ver fuente</a></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="pie">
+    <div class="pie__cont">
+      <p><b>Ciclo de Seminarios «Investigar en el Nivel Superior, de la idea al proyecto»</b></p>
+      <p>Módulo: Inteligencia Artificial en la Investigación Educativa</p>
+      <p>Docente responsable: Ing. Prof. Cosme María Cristina</p>
+      <p class="copy">© 2026 · Material educativo para formación docente</p>
+    </div>
+  </footer>
+
+<script>
+  /* ---------- Acordeón de ejes ---------- */
+  document.querySelectorAll('.eje__head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var eje = btn.closest('.eje');
+      var panel = eje.querySelector('.eje__panel');
+      var abierto = eje.classList.contains('abierto');
+
+      if(abierto){
+        panel.style.maxHeight = null;
+        eje.classList.remove('abierto');
+        btn.setAttribute('aria-expanded','false');
+      } else {
+        eje.classList.add('abierto');
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* Reajustar la altura si cambia el tamaño de la ventana */
+  window.addEventListener('resize', function(){
+    document.querySelectorAll('.eje.abierto .eje__panel').forEach(function(p){
+      p.style.maxHeight = p.scrollHeight + 'px';
+    });
+  });
+</script>
+</body>
+</html>
